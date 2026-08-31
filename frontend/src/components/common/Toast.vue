@@ -1,0 +1,44 @@
+<template>
+  <div v-if="show" class="fixed bottom-4 right-4 z-50 bg-white border border-border rounded-md shadow-sm p-4 flex items-start space-x-3 max-w-sm animate-fade-in-up">
+    <span class="material-icons-outlined mt-0.5" :class="iconClass">{{ icon }}</span>
+    <div class="flex-1">
+      <h4 class="font-label font-semibold text-label-md text-primary">{{ title }}</h4>
+      <p class="font-body text-body-sm text-secondary mt-1">{{ message }}</p>
+    </div>
+    <button @click="close" class="text-secondary hover:text-primary">
+      <span class="material-icons-outlined text-[18px]">close</span>
+    </button>
+  </div>
+</template>
+<script setup>
+import { computed } from 'vue'
+
+const props = defineProps({
+  show: { type: Boolean, default: false },
+  type: { type: String, default: 'info' }, // success, error, info, warning
+  title: { type: String, required: true },
+  message: { type: String, required: true }
+})
+
+const emit = defineEmits(['close'])
+
+const iconClass = computed(() => {
+  switch (props.type) {
+    case 'success': return 'text-green-600'
+    case 'error': return 'text-red-600'
+    case 'warning': return 'text-yellow-600'
+    default: return 'text-blue-600'
+  }
+})
+
+const icon = computed(() => {
+  switch (props.type) {
+    case 'success': return 'check_circle'
+    case 'error': return 'error'
+    case 'warning': return 'warning'
+    default: return 'info'
+  }
+})
+
+const close = () => emit('close')
+</script>
