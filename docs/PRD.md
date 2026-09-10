@@ -120,7 +120,7 @@ Small merchants in Indonesia often rely on manual bookkeeping or expensive SaaS 
 - **US-INV-01**: As an Admin, I want to view the current stock quantity for all products so that I know what needs restocking.
 - **US-INV-02**: As an Admin, I want to adjust stock manually (add for restocking, subtract for damage/loss) with a reason note.
 - **US-INV-03**: As an Admin, I want to see an inventory adjustment log so that I can audit stock changes over time.
-- **US-INV-04**: As a system, I want stock to automatically decrease when a transaction is completed so that inventory is always accurate.
+- **US-INV-04: As a cashier, I want the system to ignore strict stock counts so I can process sales even if stock opname hasn"t been performed.
 - **US-INV-05**: As an Admin, I want to receive a low-stock alert when a product's quantity falls below a configurable threshold.
 
 #### Acceptance Criteria
@@ -233,7 +233,7 @@ Small merchants in Indonesia often rely on manual bookkeeping or expensive SaaS 
 #### 3.5.2. Merchant Financial Report
 
 ##### User Stories
-- **US-RPT-03**: As an Admin, I want to see revenue, COGS, and gross profit for a selected date range so that I can monitor business performance.
+- **US-RPT-03: As an admin, I want to see a 31-day transaction history and top selling menus analytics, so I can analyze sales trends.
 - **US-RPT-04**: As an Admin, I want to see a breakdown of top-selling products over a period.
 - **US-RPT-05**: As an Admin, I want to export the financial report as PDF or CSV.
 

@@ -1,0 +1,19 @@
+# IDE / Editor folders
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Agent / AI Assistant Logs
+.agents/
+.gemini/
+scratch/
+
+# Environment Variables
+.env
+.env.*
+
+# Catch-all for dependencies just in case they are run in root
+node_modules/
+vendor/

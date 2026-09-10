@@ -17,8 +17,19 @@ $routes->group('api', ['namespace' => 'App\Controllers\Api'], static function ($
         $routes->get('products/(:num)', 'ProductController::show/$1');
         $routes->get('categories', 'CategoryController::index');
 
+        // Transactions (Cashier + Admin)
+        $routes->get('transactions', 'TransactionController::index');
+        $routes->post('transactions', 'TransactionController::create');
+        $routes->get('transactions/(:segment)', 'TransactionController::show/$1');
+        
+        $routes->get('analytics/top-menus', 'AnalyticsController::topMenus');
+        
+        $routes->get('reports/daily', 'ReportController::daily');
+
         // Admin Only Routes
         $routes->group('', ['filter' => 'role:admin'], static function ($routes) {
+            $routes->get('reports/financial', 'ReportController::financial');
+            $routes->put('transactions/(:num)/void', 'TransactionController::void/$1');
             $routes->post('products', 'ProductController::create');
             $routes->put('products/(:num)', 'ProductController::update/$1');
             $routes->delete('products/(:num)', 'ProductController::delete/$1');
@@ -26,6 +37,10 @@ $routes->group('api', ['namespace' => 'App\Controllers\Api'], static function ($
             $routes->post('categories', 'CategoryController::create');
             $routes->put('categories/(:num)', 'CategoryController::update/$1');
             $routes->delete('categories/(:num)', 'CategoryController::delete/$1');
+
+            $routes->get('inventory', 'InventoryController::index');
+            $routes->post('inventory/adjust', 'InventoryController::adjust');
+            $routes->get('inventory/logs', 'InventoryController::logs');
 
             $routes->get('users', 'UserController::index');
             $routes->post('users', 'UserController::create');

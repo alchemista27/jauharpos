@@ -69,19 +69,13 @@ npm install
 
 ## 💻 Menjalankan Aplikasi
 
-Anda perlu menjalankan server backend dan frontend secara terpisah pada dua terminal yang berbeda.
+Anda cukup menjalankan satu perintah berikut di terminal dari *root folder* proyek Anda:
 
-**Terminal 1 (Backend API):**
 ```bash
-cd backend
-php spark serve --port 8080
+./start.sh
 ```
 
-**Terminal 2 (Frontend Vue):**
-```bash
-cd frontend
-npm run dev
-```
+Perintah di atas akan secara otomatis menyalakan server backend (di port 8080) dan frontend (di port 5173) secara bersamaan. Untuk mematikan kedua server, cukup tekan `Ctrl+C` pada terminal tersebut.
 
 Buka browser Anda dan kunjungi: **http://localhost:5173**
 

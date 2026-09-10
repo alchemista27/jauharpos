@@ -91,12 +91,12 @@
 
 | ID | Title | User Story | SP | Priority | Sprint | Dependencies | Acceptance Criteria |
 |---|---|---|:---:|:---:|:---:|---|---|
-| INV-01 | Inventory List API (Backend) | US-INV-01 | 2 | P1 | S4 | PROD-01 | `GET /api/inventory` returns product list with stock_quantity, low_stock_threshold, is_low_stock flag; supports `?low_stock=true&search=` filter |
-| INV-02 | Stock Adjustment API (Backend) | US-INV-02 | 3 | P1 | S4 | INV-01 | `POST /api/inventory/adjust` validates type enum (restock/damage/correction/return/other), updates stock, creates inventory_log; prevents stock < 0 |
-| INV-03 | Inventory Log API (Backend) | US-INV-03 | 2 | P1 | S4 | INV-02 | `GET /api/inventory/logs?product_id=&date_from=&date_to=&page=` returns paginated audit trail with stock_before/after, user, notes |
-| INV-04 | Inventory Pinia Store | — | 2 | P1 | S4 | SETUP-07 | `inventory.js` store: stocks[], fetch(), adjust(), fetchLogs() |
-| INV-05 | Inventory View (Frontend) | US-INV-01, US-INV-02 | 5 | P1 | S4 | INV-01, INV-02, INV-04, SETUP-15 | DataTable (SKU, Product, Stock, Threshold, Status badge), Adjustment modal (type dropdown, quantity, notes), stock change reflected immediately |
-| INV-06 | Inventory Log View (Frontend) | US-INV-03 | 3 | P2 | S4 | INV-03, INV-04 | Filterable log table (date range, product), shows type badge, quantity_change (+/-), stock before/after, user, notes |
+| INV-01 | Inventory List API (Backend)  (Done)| US-INV-01 | 2 | P1 | S4 | PROD-01 | `GET /api/inventory` returns product list with stock_quantity, low_stock_threshold, is_low_stock flag; supports `?low_stock=true&search=` filter |
+| INV-02 | Stock Adjustment API (Backend)  (Done)| US-INV-02 | 3 | P1 | S4 | INV-01 | `POST /api/inventory/adjust` validates type enum (restock/damage/correction/return/other), updates stock, creates inventory_log; prevents stock < 0 |
+| INV-03 | Inventory Log API (Backend)  (Done)| US-INV-03 | 2 | P1 | S4 | INV-02 | `GET /api/inventory/logs?product_id=&date_from=&date_to=&page=` returns paginated audit trail with stock_before/after, user, notes |
+| INV-04 | Inventory Pinia Store  (Done)| — | 2 | P1 | S4 | SETUP-07 | `inventory.js` store: stocks[], fetch(), adjust(), fetchLogs() |
+| INV-05 | Inventory View (Frontend)  (Done)| US-INV-01, US-INV-02 | 5 | P1 | S4 | INV-01, INV-02, INV-04, SETUP-15 | DataTable (SKU, Product, Stock, Threshold, Status badge), Adjustment modal (type dropdown, quantity, notes), stock change reflected immediately |
+| INV-06 | Inventory Log View (Frontend)  (Done)| US-INV-03 | 3 | P2 | S4 | INV-03, INV-04 | Filterable log table (date range, product), shows type badge, quantity_change (+/-), stock before/after, user, notes |
 
 ---
 
@@ -104,18 +104,18 @@
 
 | ID | Title | User Story | SP | Priority | Sprint | Dependencies | Acceptance Criteria |
 |---|---|---|:---:|:---:|:---:|---|---|
-| POS-01 | Product Search Component (POS) | US-POS-01 | 3 | P1 | S5 | PROD-02 | Debounced search (< 300ms) by name/SKU, displays product grid/list with name, price, stock; click adds to cart |
-| POS-02 | Cart Store (Pinia) | US-POS-02, US-POS-03 | 3 | P1 | S5 | SETUP-07 | `cart.js` store: items[], addItem(), removeItem(), updateQuantity(), clearCart(), total computed, itemCount computed |
-| POS-03 | Cart UI Component | US-POS-02, US-POS-03 | 3 | P1 | S5 | POS-02 | Cart panel: item list (name, qty, price, subtotal), quantity +/- buttons, remove button, running total, clear cart button |
-| POS-04 | Create Transaction API (Backend) | US-POS-04, US-INV-04 | 8 | P1 | S5 | PROD-01, INV-02 | `POST /api/transactions` — atomic DB transaction: validate stock, create transaction (with invoice_number), create transaction_items (price snapshots), create payment, decrement inventory, log in inventory_logs (type=sale); returns full transaction with change_due |
-| POS-05 | Payment Modal (Frontend) | US-POS-04 | 3 | P1 | S5 | POS-04, POS-02 | Modal shows total, amount_paid input (numeric), change_due calculated live, Confirm button calls API, clears cart on success |
-| POS-06 | POS View (Full Layout) | US-POS-01–04 | 5 | P1 | S5 | POS-01, POS-03, POS-05 | Split layout: left = product search/grid, right = cart + totals + pay button; matches Heritage design; keyboard-friendly |
-| POS-07 | Invoice Number Generation | — | 2 | P1 | S5 | POS-04 | `INV-YYYYMMDD-NNNN` format; daily sequential counter; unique constraint |
-| POS-08 | Digital Receipt View | US-POS-05 | 3 | P1 | S6 | POS-04 | `GET /api/transactions/{id}` renders receipt: store name, date/time, cashier, items, totals, payment info, invoice number |
-| POS-09 | Receipt Component (Frontend) | US-POS-05 | 3 | P1 | S6 | POS-08 | Receipt view/component displayed after checkout; print-friendly CSS (@media print) |
-| POS-10 | Transaction List API (Backend) | — | 2 | P1 | S6 | POS-04 | `GET /api/transactions?date_from=&date_to=&cashier_id=&status=&page=` — admin only |
-| POS-11 | Void Transaction API (Backend) | US-POS-06 | 5 | P1 | S6 | POS-04 | `PUT /api/transactions/{id}/void` — atomic: mark voided, restore stock, log inventory (type=void), mark payment refunded; admin only; same-day only |
-| POS-12 | Transaction History View (Frontend) | — | 3 | P1 | S6 | POS-10, POS-11 | DataTable of transactions (invoice, date, cashier, total, status badge), detail modal, void button (admin) |
+| POS-01 | Product Search Component (POS)  (Done)| US-POS-01 | 3 | P1 | S5 | PROD-02 | Debounced search (< 300ms) by name/SKU, displays product grid/list with name, price, stock; click adds to cart |
+| POS-02 | Cart Store (Pinia)  (Done)| US-POS-02, US-POS-03 | 3 | P1 | S5 | SETUP-07 | `cart.js` store: items[], addItem(), removeItem(), updateQuantity(), clearCart(), total computed, itemCount computed |
+| POS-03 | Cart UI Component  (Done)| US-POS-02, US-POS-03 | 3 | P1 | S5 | POS-02 | Cart panel: item list (name, qty, price, subtotal), quantity +/- buttons, remove button, running total, clear cart button |
+| POS-04 | Create Transaction API (Backend)  (Done)| US-POS-04, US-INV-04 | 8 | P1 | S5 | PROD-01, INV-02 | `POST /api/transactions` — atomic DB transaction: validate stock, create transaction (with invoice_number), create transaction_items (price snapshots), create payment, decrement inventory, log in inventory_logs (type=sale); returns full transaction with change_due |
+| POS-05 | Payment Modal (Frontend)  (Done)| US-POS-04 | 3 | P1 | S5 | POS-04, POS-02 | Modal shows total, amount_paid input (numeric), change_due calculated live, Confirm button calls API, clears cart on success |
+| POS-06 | POS View (Full Layout)  (Done)| US-POS-01–04 | 5 | P1 | S5 | POS-01, POS-03, POS-05 | Split layout: left = product search/grid, right = cart + totals + pay button; matches Heritage design; keyboard-friendly |
+| POS-07 | Invoice Number Generation  (Done)| — | 2 | P1 | S5 | POS-04 | `INV-YYYYMMDD-NNNN` format; daily sequential counter; unique constraint |
+| POS-08 | Digital Receipt View  (Done)| US-POS-05 | 3 | P1 | S6 | POS-04 | `GET /api/transactions/{id}` renders receipt: store name, date/time, cashier, items, totals, payment info, invoice number |
+| POS-09 | Receipt Component (Frontend)  (Done)| US-POS-05 | 3 | P1 | S6 | POS-08 | Receipt view/component displayed after checkout; print-friendly CSS (@media print) |
+| POS-10 | Transaction List API (Backend)  (Done)| — | 2 | P1 | S6 | POS-04 | `GET /api/transactions?date_from=&date_to=&cashier_id=&status=&page=` — admin only |
+| POS-11 | Void Transaction API (Backend)  (Done)| US-POS-06 | 5 | P1 | S6 | POS-04 | `PUT /api/transactions/{id}/void` — atomic: mark voided, restore stock, log inventory (type=void), mark payment refunded; admin only; same-day only |
+| POS-12 | Transaction History View (Frontend)  (Done)| — | 3 | P1 | S6 | POS-10, POS-11 | DataTable of transactions (invoice, date, cashier, total, status badge), detail modal, void button (admin) |
 
 ---
 
@@ -135,7 +135,7 @@
 
 | ID | Title | User Story | SP | Priority | Sprint | Dependencies | Acceptance Criteria |
 |---|---|---|:---:|:---:|:---:|---|---|
-| DASH-01 | Admin Dashboard View | — | 5 | P1 | S7 | RPT-01, RPT-03, INV-01 | Summary cards: today's revenue, today's profit, today's transactions, low-stock count; recent transactions list; quick-action buttons (Go to POS, Add Product) |
+| DASH-01 | Admin Dashboard View  (Done)| — | 5 | P1 | S7 | Displays real-time top selling menus analytics in 31 days (adhering to antislop-ui guidelines, no fake summary cards); quick-action buttons | Summary cards: today's revenue, today's profit, today's transactions, low-stock count; recent transactions list; quick-action buttons (Go to POS, Add Product) |
 | DASH-02 | Low-Stock Alert Widget | US-INV-05 | 2 | P2 | S7 | INV-01 | Dashboard badge showing count of low-stock products; expandable list with product name, current stock, threshold |
 
 ---

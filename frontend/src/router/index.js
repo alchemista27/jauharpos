@@ -40,16 +40,22 @@ const router = createRouter({
       meta: { requiresAuth: true, role: 'admin' }
     },
     {
+      path: '/transactions',
+      name: 'transactions',
+      component: () => import('../views/TransactionHistoryView.vue'),
+      meta: { requiresAuth: true, role: 'admin' }
+    },
+    {
       path: '/reports/daily',
-      name: 'report-daily',
-      component: () => import('../views/ReportDailyView.vue'),
-      meta: { requiresAuth: true }
+      name: 'daily-report',
+      component: () => import('@/views/reports/DailyReportView.vue'),
+      meta: { requiresAuth: true, title: 'Laporan Harian' }
     },
     {
       path: '/reports/financial',
-      name: 'report-financial',
-      component: () => import('../views/ReportFinancialView.vue'),
-      meta: { requiresAuth: true, role: 'admin' }
+      name: 'financial-report',
+      component: () => import('@/views/reports/FinancialReportView.vue'),
+      meta: { requiresAuth: true, role: 'admin', title: 'Laporan Keuangan' }
     },
     {
       path: '/users',
