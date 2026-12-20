@@ -199,6 +199,7 @@ class Database extends Config
             $hasDatabaseUrl = true;
             $parts = parse_url($databaseUrl);
             if (is_array($parts)) {
+                $this->default['DBDriver'] = 'Postgre';
                 $this->default['hostname'] = $parts['host'] ?? $this->default['hostname'];
                 $this->default['database'] = isset($parts['path']) ? ltrim($parts['path'], '/') : $this->default['database'];
                 $this->default['username'] = isset($parts['user']) ? urldecode($parts['user']) : $this->default['username'];
