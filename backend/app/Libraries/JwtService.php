@@ -14,7 +14,8 @@ class JwtService
 
     public function __construct()
     {
-        $this->secret = getenv('JWT_SECRET') ?: env('jwt.secret', 'jauharpos-demo-fallback-secret-2026-please-change');
+        $configuredSecret = getenv('JWT_SECRET') ?: env('jwt.secret', 'jauharpos-demo-fallback-secret-2026-please-change');
+        $this->secret = hash('sha256', (string) $configuredSecret);
         $this->expiration = getenv('JWT_EXPIRATION') ?: env('jwt.expiration', 28800); // 8 hours
         $this->issuer = getenv('JWT_ISSUER') ?: env('jwt.issuer', 'jauharpos');
     }
