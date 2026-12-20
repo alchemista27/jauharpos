@@ -46,6 +46,12 @@ const router = createRouter({
       meta: { requiresAuth: true, role: 'admin' }
     },
     {
+      path: '/deliveries',
+      name: 'deliveries',
+      component: () => import('../views/DeliveriesView.vue'),
+      meta: { requiresAuth: true, title: 'Tracking Delivery' }
+    },
+    {
       path: '/reports/daily',
       name: 'daily-report',
       component: () => import('@/views/reports/DailyReportView.vue'),

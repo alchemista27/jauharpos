@@ -17,3 +17,4 @@ scratch/
 # Catch-all for dependencies just in case they are run in root
 node_modules/
 vendor/
+.vercel

@@ -1,0 +1,8 @@
+frontend/node_modules
+frontend/dist
+backend/tests
+backend/writable/logs/*
+backend/writable/cache/*
+backend/writable/debugbar/*
+backend/writable/session/*
+backend/writable/uploads/*

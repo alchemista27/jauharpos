@@ -11,6 +11,9 @@
       <router-link to="/pos" class="flex items-center px-6 py-3 text-body-sm hover:bg-secondary/20 transition-colors" active-class="bg-secondary/40 border-r-4 border-tertiary">
         <span class="material-icons-outlined mr-3 text-[20px]">point_of_sale</span> POS Kasir
       </router-link>
+      <router-link to="/deliveries" class="flex items-center px-6 py-3 text-body-sm hover:bg-secondary/20 transition-colors" active-class="bg-secondary/40 border-r-4 border-tertiary">
+        <span class="material-icons-outlined mr-3 text-[20px]">local_shipping</span> Tracking Delivery
+      </router-link>
       
       <div v-if="authStore.isAdmin" class="mt-6 mb-2">
         <div class="px-6 mb-2 text-label-caps text-secondary uppercase tracking-wider">Management</div>

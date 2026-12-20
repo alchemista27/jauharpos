@@ -47,7 +47,7 @@ export const useCartStore = defineStore('cart', {
     clearCart() {
       this.items = []
     },
-    async checkout(paymentMethod) {
+    async checkout(paymentMethod, amountPaid = null) {
       if (this.items.length === 0) throw new Error('Cart is empty')
       
       this.isProcessing = true
@@ -55,7 +55,7 @@ export const useCartStore = defineStore('cart', {
         const payload = {
           items: this.items,
           payment_method: paymentMethod,
-          total_amount: this.totalAmount
+          amount_paid: amountPaid === null ? this.totalAmount : Number(amountPaid)
         }
         const res = await api.post('/transactions', payload)
         this.clearCart()

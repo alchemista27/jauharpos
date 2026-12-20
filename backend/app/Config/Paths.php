@@ -26,7 +26,7 @@ class Paths
      * This must contain the name of your "system" folder. Include
      * the path if the folder is not in the same directory as this file.
      */
-    public string $systemDirectory = __DIR__ . '/../../vendor/codeigniter4/framework/system';
+    public string $systemDirectory;
 
     /**
      * ---------------------------------------------------------------
@@ -53,7 +53,16 @@ class Paths
      * for maximum security, keeping it out of the app and/or
      * system directories.
      */
-    public string $writableDirectory = __DIR__ . '/../../writable';
+    public string $writableDirectory;
+
+    public function __construct()
+    {
+        $rootVendor = __DIR__ . '/../../../vendor';
+        $backendVendor = __DIR__ . '/../../vendor';
+        $vendor = is_dir($rootVendor . '/codeigniter4/framework') ? $rootVendor : $backendVendor;
+        $this->systemDirectory = $vendor . '/codeigniter4/framework/system';
+        $this->writableDirectory = getenv('CI_WRITABLE_DIRECTORY') ?: __DIR__ . '/../../writable';
+    }
 
     /**
      * ---------------------------------------------------------------

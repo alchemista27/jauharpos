@@ -79,6 +79,34 @@ Perintah di atas akan secara otomatis menyalakan server backend (di port 8080) d
 
 Buka browser Anda dan kunjungi: **http://localhost:5173**
 
+## ☁️ Deployment ke Vercel
+
+Repository ini juga memiliki mode demo satu-project di Vercel: frontend Vue/Vite disajikan dari `frontend/dist`, sedangkan backend CodeIgniter dijalankan sebagai PHP Function melalui runtime komunitas `vercel-php`. Runtime ini cocok untuk demo; untuk production, backend PHP tetap lebih aman di server/container PHP terpisah.
+
+Set environment variable berikut di Vercel:
+
+```text
+VITE_API_URL=https://api.example.com/api
+database.default.hostname=ep-rapid-lake-bi8vjchb-pooler.c-5.ap-southeast-1.aws.neon.tech
+database.default.database=neondb
+database.default.username=neondb_owner
+database.default.password=your-neon-password
+database.default.DBDriver=Postgre
+database.default.port=5432
+database.default.sslmode=require
+jwt.secret=replace-with-a-long-secret
+CI_WRITABLE_DIRECTORY=/tmp/jauharpos-writable
+```
+
+Untuk mode satu-project, set `VITE_API_URL=/api`. Jika backend dideploy terpisah, gunakan URL API absolut seperti contoh di atas. Tambahkan origin frontend bila API berbeda domain:
+
+```text
+app.baseURL = 'https://api.example.com/'
+cors.allowed_origins = https://your-project.vercel.app
+```
+
+Untuk custom domain, tambahkan domain tersebut setelah koma pada `cors.allowed_origins`. Jangan memasukkan kredensial database atau JWT secret ke environment frontend karena nilai `VITE_*` terekspos di browser.
+
 ---
 
 ## 🔐 Kredensial Akses (Default)

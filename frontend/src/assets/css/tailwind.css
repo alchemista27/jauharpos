@@ -1,8 +1,40 @@
 @import "tailwindcss";
 @config "../../../tailwind.config.js";
 
+:root {
+  --background: #f7f8f8;
+  --foreground: #13201e;
+  --card: #ffffff;
+  --card-foreground: #13201e;
+  --primary: #087d6a;
+  --primary-foreground: #ffffff;
+  --muted: #f7f8f8;
+  --muted-foreground: #5b7b76;
+  --ring: #087d6a;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
 @layer base {
+  * {
+    @apply border-border;
+  }
+
   body {
-    @apply bg-neutral text-primary;
+    @apply bg-background text-foreground font-body antialiased;
   }
 }

@@ -12,8 +12,8 @@ class TransactionModel extends Model
     protected $returnType       = 'object';
     protected $protectFields    = true;
     protected $allowedFields    = [
-        'invoice_number', 'cashier_id', 'total_amount', 
-        'payment_method', 'status', 'created_at', 'updated_at'
+        'invoice_number', 'user_id', 'total_amount', 'total_cogs',
+        'total_profit', 'status', 'notes', 'created_at'
     ];
 
     // Dates

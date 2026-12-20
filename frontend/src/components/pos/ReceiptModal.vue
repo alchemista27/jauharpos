@@ -41,7 +41,7 @@
           <div v-for="item in transaction.items" :key="item.id" class="text-sm">
             <div class="font-medium">{{ item.product_name }}</div>
             <div class="flex justify-between text-xs mt-1">
-              <span>{{ item.quantity }} x {{ Number(item.selling_price).toLocaleString('id-ID') }}</span>
+              <span>{{ item.quantity }} x {{ Number(item.unit_price).toLocaleString('id-ID') }}</span>
               <span class="font-bold">{{ Number(item.subtotal).toLocaleString('id-ID') }}</span>
             </div>
           </div>
@@ -54,7 +54,11 @@
           </div>
           <div class="flex justify-between text-xs mt-2">
             <span class="uppercase">{{ transaction.payment_method }}</span>
-            <span>Rp {{ Number(transaction.total_amount).toLocaleString('id-ID') }}</span>
+            <span>Rp {{ Number(transaction.amount_paid || transaction.total_amount).toLocaleString('id-ID') }}</span>
+          </div>
+          <div v-if="Number(transaction.change_due) > 0" class="flex justify-between text-xs">
+            <span>KEMBALIAN</span>
+            <span>Rp {{ Number(transaction.change_due).toLocaleString('id-ID') }}</span>
           </div>
         </div>
 

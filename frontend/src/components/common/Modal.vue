@@ -4,7 +4,7 @@
     <div class="bg-white border border-border rounded-md shadow-lg w-full max-w-md p-6 relative z-10 mx-4 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-4">
         <h3 class="font-display font-bold text-h4 text-primary">{{ title }}</h3>
-        <button @click="close" class="text-secondary hover:text-primary">
+        <button @click="close" class="h-8 w-8 rounded-md text-secondary hover:bg-neutral hover:text-primary" aria-label="Tutup">
           <span class="material-icons-outlined">close</span>
         </button>
       </div>

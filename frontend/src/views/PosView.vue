@@ -197,7 +197,8 @@ const changeDue = computed(() => {
 
 const processPayment = async () => {
   try {
-    const res = await cartStore.checkout(paymentMethod.value)
+    const paid = paymentMethod.value === 'cash' ? amountPaid.value : cartStore.totalAmount
+    const res = await cartStore.checkout(paymentMethod.value, paid)
     isPaymentModalOpen.value = false
     completedInvoice.value = res.invoice_number
     isReceiptModalOpen.value = true
