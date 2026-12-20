@@ -1,8 +1,8 @@
 <template>
   <div class="space-y-6">
-    <div class="flex justify-between items-center">
-      <h2 class="font-display font-bold text-h3 text-primary">Manajemen Kasir & Pengguna</h2>
-      <button @click="openModal('create')" class="bg-tertiary text-on-tertiary font-label text-label-md rounded-sm px-4 py-2 hover:brightness-90 transition-all flex items-center">
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+      <h2 class="font-display font-bold text-xl sm:text-h3 text-primary">Manajemen Kasir & Pengguna</h2>
+      <button @click="openModal('create')" class="w-full sm:w-auto bg-tertiary text-on-tertiary font-label text-label-md rounded-sm px-4 py-2.5 sm:py-2 hover:brightness-90 transition-all flex items-center justify-center whitespace-nowrap">
         <span class="material-icons-outlined text-[18px] mr-1">add</span> Tambah User
       </button>
     </div>
@@ -15,11 +15,11 @@
         </span>
       </template>
       <template #actions="{ item }">
-        <div class="flex space-x-2">
-          <button @click="openModal('edit', item)" class="text-secondary hover:text-tertiary">
+        <div class="flex items-center gap-1 whitespace-nowrap">
+          <button @click="openModal('edit', item)" class="p-1.5 rounded-sm text-secondary hover:text-tertiary hover:bg-neutral" aria-label="Edit user">
             <span class="material-icons-outlined text-[18px]">edit</span>
           </button>
-          <button @click="confirmDelete(item)" class="text-secondary hover:text-red-600" :disabled="item.id === authStore.user.id">
+          <button @click="confirmDelete(item)" class="p-1.5 rounded-sm text-secondary hover:text-red-600 hover:bg-neutral disabled:opacity-40" :disabled="item.id === authStore.user.id" aria-label="Hapus user">
             <span class="material-icons-outlined text-[18px]">delete</span>
           </button>
         </div>
@@ -48,9 +48,9 @@
             <option value="admin">Admin</option>
           </select>
         </div>
-        <div class="flex justify-end pt-4 space-x-3">
-          <button type="button" @click="isModalOpen = false" class="bg-transparent border border-tertiary text-tertiary px-4 py-2 rounded-sm hover:bg-tertiary/10 font-label text-label-md">Batal</button>
-          <button type="submit" class="bg-tertiary text-on-tertiary px-4 py-2 rounded-sm hover:brightness-90 font-label text-label-md" :disabled="isSaving">{{ isSaving ? 'Menyimpan...' : 'Simpan' }}</button>
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end pt-4 gap-2 sm:gap-3">
+          <button type="button" @click="isModalOpen = false" class="bg-transparent border border-tertiary text-tertiary px-4 py-2.5 sm:py-2 rounded-sm hover:bg-tertiary/10 font-label text-label-md">Batal</button>
+          <button type="submit" class="bg-tertiary text-on-tertiary px-4 py-2.5 sm:py-2 rounded-sm hover:brightness-90 font-label text-label-md" :disabled="isSaving">{{ isSaving ? 'Menyimpan...' : 'Simpan' }}</button>
         </div>
       </form>
     </Modal>
@@ -58,9 +58,9 @@
     <!-- Delete Confirmation Modal -->
     <Modal :isOpen="isDeleteOpen" title="Konfirmasi Hapus" @close="isDeleteOpen = false">
       <p>Apakah Anda yakin ingin menghapus pengguna <strong>{{ selectedUser?.full_name }}</strong>?</p>
-      <div class="flex justify-end pt-6 space-x-3">
-        <button @click="isDeleteOpen = false" class="bg-transparent border border-secondary text-secondary px-4 py-2 rounded-sm font-label text-label-md">Batal</button>
-        <button @click="deleteUser" class="bg-transparent border border-red-600 text-red-600 px-4 py-2 rounded-sm hover:bg-red-50 font-label text-label-md" :disabled="isSaving">Ya, Hapus</button>
+      <div class="flex flex-col-reverse sm:flex-row sm:justify-end pt-6 gap-2 sm:gap-3">
+        <button @click="isDeleteOpen = false" class="bg-transparent border border-secondary text-secondary px-4 py-2.5 sm:py-2 rounded-sm font-label text-label-md">Batal</button>
+        <button @click="deleteUser" class="bg-transparent border border-red-600 text-red-600 px-4 py-2.5 sm:py-2 rounded-sm hover:bg-red-50 font-label text-label-md" :disabled="isSaving">Ya, Hapus</button>
       </div>
     </Modal>
 

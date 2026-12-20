@@ -2,18 +2,18 @@
   <div class="space-y-6">
     <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-4">
       <div>
-        <h2 class="font-display font-bold text-h3 text-primary">Laporan Keuangan</h2>
+        <h2 class="font-display font-bold text-xl sm:text-h3 text-primary">Laporan Keuangan</h2>
         <p class="font-body text-secondary text-sm">Agregasi pendapatan, HPP, dan laba dalam rentang waktu.</p>
       </div>
 
-      <div class="flex gap-3">
+      <div class="flex flex-col sm:flex-row gap-3">
         <div>
           <label class="block font-label text-label-caps text-secondary mb-1">Dari Tanggal</label>
-          <input type="date" v-model="dateFrom" @change="fetchData" class="w-full bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary font-body text-sm">
+          <input type="date" v-model="dateFrom" @change="fetchData" class="w-full sm:w-auto bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary font-body text-sm">
         </div>
         <div>
           <label class="block font-label text-label-caps text-secondary mb-1">Sampai Tanggal</label>
-          <input type="date" v-model="dateTo" @change="fetchData" class="w-full bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary font-body text-sm">
+          <input type="date" v-model="dateTo" @change="fetchData" class="w-full sm:w-auto bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary font-body text-sm">
         </div>
       </div>
     </div>
@@ -26,28 +26,28 @@
     </div>
     <div v-else-if="reportStore.financial.summary">
       <!-- Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
         <div class="bg-surface rounded-sm border border-border p-4">
           <div class="font-label text-label-caps text-secondary mb-1">PENDAPATAN KOTOR</div>
-          <div class="font-display font-bold text-2xl text-primary">Rp {{ Number(reportStore.financial.summary.revenue).toLocaleString('id-ID') }}</div>
+          <div class="font-display font-bold text-xl sm:text-2xl text-primary tabular-nums break-words">Rp {{ Number(reportStore.financial.summary.revenue).toLocaleString('id-ID') }}</div>
           <div class="text-xs text-secondary mt-1">Dari {{ reportStore.financial.summary.total_transactions }} transaksi</div>
         </div>
         <div class="bg-surface rounded-sm border border-border p-4">
           <div class="font-label text-label-caps text-secondary mb-1">TOTAL HPP (MODAL)</div>
-          <div class="font-display font-bold text-2xl text-primary">Rp {{ Number(reportStore.financial.summary.cogs).toLocaleString('id-ID') }}</div>
+          <div class="font-display font-bold text-xl sm:text-2xl text-primary tabular-nums break-words">Rp {{ Number(reportStore.financial.summary.cogs).toLocaleString('id-ID') }}</div>
         </div>
-        <div class="bg-surface rounded-sm border border-border p-4 bg-tertiary/5 border-tertiary/20">
-          <div class="font-label text-label-caps text-secondary mb-1 text-tertiary">KEUNTUNGAN (LABA)</div>
-          <div class="font-display font-bold text-2xl text-tertiary">Rp {{ Number(reportStore.financial.summary.profit).toLocaleString('id-ID') }}</div>
+        <div class="rounded-sm border p-4 bg-tertiary/5 border-tertiary/20">
+          <div class="font-label text-label-caps mb-1 text-tertiary">KEUNTUNGAN (LABA)</div>
+          <div class="font-display font-bold text-xl sm:text-2xl text-tertiary tabular-nums break-words">Rp {{ Number(reportStore.financial.summary.profit).toLocaleString('id-ID') }}</div>
         </div>
         <div class="bg-surface rounded-sm border border-border p-4">
           <div class="font-label text-label-caps text-secondary mb-1">PROFIT MARGIN</div>
-          <div class="font-display font-bold text-2xl text-primary">{{ reportStore.financial.summary.margin_percentage }}%</div>
+          <div class="font-display font-bold text-xl sm:text-2xl text-primary tabular-nums">{{ reportStore.financial.summary.margin_percentage }}%</div>
         </div>
       </div>
 
       <!-- Daily Breakdown Table -->
-      <div class="bg-surface border border-border rounded-sm">
+      <div class="bg-surface border border-border rounded-sm overflow-hidden">
         <div class="px-4 py-3 border-b border-border bg-neutral">
           <h3 class="font-label font-bold text-sm text-primary">Rekapitulasi Harian</h3>
         </div>

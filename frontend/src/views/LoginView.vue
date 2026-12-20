@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen bg-neutral flex items-center justify-center p-4">
-    <div class="bg-surface border border-border rounded-lg shadow-lg w-full max-w-md p-8">
+  <div class="min-h-dvh bg-neutral flex items-center justify-center p-4">
+    <div class="bg-surface border border-border rounded-lg shadow-lg w-full max-w-md p-5 sm:p-8">
       <div class="text-center mb-8">
         <h1 class="font-display font-bold text-h3 text-primary tracking-wide">JAUHAR POS</h1>
         <p class="font-body text-body-sm text-secondary mt-2">Masuk ke akun Anda</p>

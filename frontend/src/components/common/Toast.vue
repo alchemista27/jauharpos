@@ -1,11 +1,11 @@
 <template>
-  <div v-if="show" class="fixed bottom-4 right-4 z-50 bg-white border border-border rounded-md shadow-sm p-4 flex items-start space-x-3 max-w-sm animate-fade-in-up">
-    <span class="material-icons-outlined mt-0.5" :class="iconClass">{{ icon }}</span>
-    <div class="flex-1">
+  <div v-if="show" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-4 z-50 bg-white border border-border rounded-md shadow-sm p-4 flex items-start gap-3 sm:w-full sm:max-w-sm animate-fade-in-up">
+    <span class="material-icons-outlined mt-0.5 shrink-0" :class="iconClass">{{ icon }}</span>
+    <div class="flex-1 min-w-0">
       <h4 class="font-label font-semibold text-label-md text-primary">{{ title }}</h4>
-      <p class="font-body text-body-sm text-secondary mt-1">{{ message }}</p>
+      <p class="font-body text-body-sm text-secondary mt-1 break-words">{{ message }}</p>
     </div>
-    <button @click="close" class="text-secondary hover:text-primary">
+    <button @click="close" class="text-secondary hover:text-primary shrink-0 p-0.5" aria-label="Tutup notifikasi">
       <span class="material-icons-outlined text-[18px]">close</span>
     </button>
   </div>

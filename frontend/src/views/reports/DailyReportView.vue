@@ -2,7 +2,7 @@
   <div class="space-y-6">
     <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-4">
       <div>
-        <h2 class="font-display font-bold text-h3 text-primary">Laporan Harian Kasir</h2>
+        <h2 class="font-display font-bold text-xl sm:text-h3 text-primary">Laporan Harian Kasir</h2>
         <p class="font-body text-secondary text-sm">Menampilkan ringkasan pendapatan dan transaksi per hari.</p>
       </div>
 
@@ -29,10 +29,10 @@
     </div>
     <div v-else-if="reportStore.daily.summary">
       <!-- Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
         <div class="bg-surface rounded-sm border border-border p-4">
           <div class="font-label text-label-caps text-secondary mb-1">TRANSAKSI SUKSES</div>
-          <div class="font-display font-bold text-2xl text-primary">{{ reportStore.daily.summary.total_transactions }}</div>
+          <div class="font-display font-bold text-xl sm:text-2xl text-primary tabular-nums">{{ reportStore.daily.summary.total_transactions }}</div>
           <div class="text-xs text-secondary mt-1">
             <span v-if="reportStore.daily.summary.voided_count > 0" class="text-red-500 font-medium">
               +{{ reportStore.daily.summary.voided_count }} Dibatalkan (Void)
@@ -42,20 +42,20 @@
         </div>
         <div class="bg-surface rounded-sm border border-border p-4">
           <div class="font-label text-label-caps text-secondary mb-1">PENDAPATAN KOTOR</div>
-          <div class="font-display font-bold text-2xl text-primary">Rp {{ Number(reportStore.daily.summary.gross_revenue).toLocaleString('id-ID') }}</div>
+          <div class="font-display font-bold text-xl sm:text-2xl text-primary tabular-nums break-words">Rp {{ Number(reportStore.daily.summary.gross_revenue).toLocaleString('id-ID') }}</div>
         </div>
         <div v-if="authStore.isAdmin" class="bg-surface rounded-sm border border-border p-4">
           <div class="font-label text-label-caps text-secondary mb-1">TOTAL HPP (MODAL)</div>
-          <div class="font-display font-bold text-2xl text-primary">Rp {{ Number(reportStore.daily.summary.total_cogs).toLocaleString('id-ID') }}</div>
+          <div class="font-display font-bold text-xl sm:text-2xl text-primary tabular-nums break-words">Rp {{ Number(reportStore.daily.summary.total_cogs).toLocaleString('id-ID') }}</div>
         </div>
-        <div v-if="authStore.isAdmin" class="bg-surface rounded-sm border border-border p-4 bg-tertiary/5 border-tertiary/20">
-          <div class="font-label text-label-caps text-secondary mb-1 text-tertiary">KEUNTUNGAN KOTOR</div>
-          <div class="font-display font-bold text-2xl text-tertiary">Rp {{ Number(reportStore.daily.summary.gross_profit).toLocaleString('id-ID') }}</div>
+        <div v-if="authStore.isAdmin" class="rounded-sm border p-4 bg-tertiary/5 border-tertiary/20">
+          <div class="font-label text-label-caps mb-1 text-tertiary">KEUNTUNGAN KOTOR</div>
+          <div class="font-display font-bold text-xl sm:text-2xl text-tertiary tabular-nums break-words">Rp {{ Number(reportStore.daily.summary.gross_profit).toLocaleString('id-ID') }}</div>
         </div>
       </div>
 
       <!-- Transaction Table -->
-      <div class="bg-surface border border-border rounded-sm">
+      <div class="bg-surface border border-border rounded-sm overflow-hidden">
         <div class="px-4 py-3 border-b border-border bg-neutral">
           <h3 class="font-label font-bold text-sm text-primary">Daftar Transaksi ({{ reportStore.daily.date }})</h3>
         </div>

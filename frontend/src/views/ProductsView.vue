@@ -1,18 +1,18 @@
 <template>
   <div class="space-y-6">
-    <div class="flex justify-between items-center">
-      <h2 class="font-display font-bold text-h3 text-primary">Manajemen Produk</h2>
-      <button @click="openModal('create')" class="bg-tertiary text-on-tertiary font-label text-label-md rounded-sm px-4 py-2 hover:brightness-90 transition-all flex items-center">
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+      <h2 class="font-display font-bold text-xl sm:text-h3 text-primary">Manajemen Produk</h2>
+      <button @click="openModal('create')" class="w-full sm:w-auto bg-tertiary text-on-tertiary font-label text-label-md rounded-sm px-4 py-2.5 sm:py-2 hover:brightness-90 transition-all flex items-center justify-center whitespace-nowrap">
         <span class="material-icons-outlined text-[18px] mr-1">add</span> Tambah Produk
       </button>
     </div>
 
     <!-- Filters -->
-    <div class="flex space-x-4 bg-surface p-4 rounded-md border border-border">
-      <div class="flex-1">
+    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 bg-surface p-3 sm:p-4 rounded-md border border-border">
+      <div class="flex-1 min-w-0">
         <input v-model="searchQuery" @input="debounceSearch" type="text" placeholder="Cari SKU atau Nama Produk..." class="w-full bg-white text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary">
       </div>
-      <div class="w-64">
+      <div class="w-full sm:w-64 shrink-0">
         <select v-model="selectedCategory" @change="fetchProducts" class="w-full bg-white text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary">
           <option value="">Semua Kategori</option>
           <option v-for="cat in productStore.categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
@@ -37,11 +37,11 @@
         </span>
       </template>
       <template #actions="{ item }">
-        <div class="flex space-x-2">
-          <button @click="openModal('edit', item)" class="text-secondary hover:text-tertiary">
+        <div class="flex items-center gap-1 whitespace-nowrap">
+          <button @click="openModal('edit', item)" class="p-1.5 rounded-sm text-secondary hover:text-tertiary hover:bg-neutral" aria-label="Edit produk">
             <span class="material-icons-outlined text-[18px]">edit</span>
           </button>
-          <button @click="confirmDelete(item)" class="text-secondary hover:text-red-600">
+          <button @click="confirmDelete(item)" class="p-1.5 rounded-sm text-secondary hover:text-red-600 hover:bg-neutral" aria-label="Hapus produk">
             <span class="material-icons-outlined text-[18px]">delete</span>
           </button>
         </div>
@@ -50,8 +50,8 @@
 
     <!-- Create/Edit Modal -->
     <Modal :isOpen="isModalOpen" :title="modalMode === 'create' ? 'Tambah Produk' : 'Edit Produk'" @close="isModalOpen = false">
-      <form @submit.prevent="saveProduct" class="space-y-4 max-h-[60vh] overflow-y-auto px-1">
-        <div class="grid grid-cols-2 gap-4">
+      <form @submit.prevent="saveProduct" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-label text-label-md text-primary mb-1">SKU</label>
             <input v-model="form.sku" type="text" required class="w-full bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary" placeholder="Cth: PRD-001">
@@ -61,7 +61,7 @@
             <input v-model="form.barcode" type="text" class="w-full bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary">
           </div>
         </div>
-        
+
         <div>
           <label class="block font-label text-label-md text-primary mb-1">Nama Produk</label>
           <input v-model="form.name" type="text" required class="w-full bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary">
@@ -75,7 +75,7 @@
           </select>
         </div>
 
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-label text-label-md text-primary mb-1">Harga Modal (Rp)</label>
             <input v-model="form.cost_price" type="number" min="0" required class="w-full bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary">
@@ -86,7 +86,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block font-label text-label-md text-primary mb-1">Satuan</label>
             <input v-model="form.unit" type="text" required class="w-full bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary" placeholder="Cth: pcs, kg, box">
@@ -96,10 +96,10 @@
             <input v-model="form.initial_stock" type="number" min="0" required class="w-full bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary">
           </div>
         </div>
-        
-        <div class="flex justify-end pt-4 space-x-3">
-          <button type="button" @click="isModalOpen = false" class="bg-transparent border border-tertiary text-tertiary px-4 py-2 rounded-sm hover:bg-tertiary/10 font-label text-label-md">Batal</button>
-          <button type="submit" class="bg-tertiary text-on-tertiary px-4 py-2 rounded-sm hover:brightness-90 font-label text-label-md" :disabled="isSaving">{{ isSaving ? 'Menyimpan...' : 'Simpan' }}</button>
+
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end pt-4 gap-2 sm:gap-3">
+          <button type="button" @click="isModalOpen = false" class="bg-transparent border border-tertiary text-tertiary px-4 py-2.5 sm:py-2 rounded-sm hover:bg-tertiary/10 font-label text-label-md">Batal</button>
+          <button type="submit" class="bg-tertiary text-on-tertiary px-4 py-2.5 sm:py-2 rounded-sm hover:brightness-90 font-label text-label-md" :disabled="isSaving">{{ isSaving ? 'Menyimpan...' : 'Simpan' }}</button>
         </div>
       </form>
     </Modal>
@@ -108,9 +108,9 @@
     <Modal :isOpen="isDeleteOpen" title="Konfirmasi Hapus" @close="isDeleteOpen = false">
       <p>Apakah Anda yakin ingin menghapus produk <strong>{{ selectedProduct?.name }}</strong>?</p>
       <p class="text-sm text-secondary mt-2">Produk tidak akan benar-benar dihapus dari database untuk menjaga riwayat transaksi, namun akan disembunyikan dari katalog.</p>
-      <div class="flex justify-end pt-6 space-x-3">
-        <button @click="isDeleteOpen = false" class="bg-transparent border border-secondary text-secondary px-4 py-2 rounded-sm font-label text-label-md">Batal</button>
-        <button @click="deleteProduct" class="bg-transparent border border-red-600 text-red-600 px-4 py-2 rounded-sm hover:bg-red-50 font-label text-label-md" :disabled="isSaving">Ya, Hapus</button>
+      <div class="flex flex-col-reverse sm:flex-row sm:justify-end pt-6 gap-2 sm:gap-3">
+        <button @click="isDeleteOpen = false" class="bg-transparent border border-secondary text-secondary px-4 py-2.5 sm:py-2 rounded-sm font-label text-label-md">Batal</button>
+        <button @click="deleteProduct" class="bg-transparent border border-red-600 text-red-600 px-4 py-2.5 sm:py-2 rounded-sm hover:bg-red-50 font-label text-label-md" :disabled="isSaving">Ya, Hapus</button>
       </div>
     </Modal>
 

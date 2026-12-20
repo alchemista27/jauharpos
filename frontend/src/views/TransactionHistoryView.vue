@@ -1,8 +1,8 @@
 <template>
   <div class="space-y-6">
-    <div class="flex justify-between items-center">
-      <h2 class="font-display font-bold text-h3 text-primary">Riwayat Penjualan (31 Hari)</h2>
-      <button @click="fetchTransactions" class="text-tertiary hover:underline text-sm flex items-center font-label">
+    <div class="flex flex-wrap justify-between items-center gap-3">
+      <h2 class="font-display font-bold text-xl sm:text-h3 text-primary">Riwayat Penjualan (31 Hari)</h2>
+      <button @click="fetchTransactions" class="text-tertiary hover:underline text-sm flex items-center font-label shrink-0">
         <span class="material-icons-outlined text-[16px] mr-1">refresh</span> Refresh
       </button>
     </div>
@@ -41,11 +41,11 @@
         </span>
       </template>
       <template #actions="{ item }">
-        <div class="flex space-x-2">
-          <button @click="openReceipt(item.invoice_number)" class="text-tertiary hover:text-primary transition-colors text-sm font-label flex items-center" title="Cetak Struk">
+        <div class="flex items-center gap-3 whitespace-nowrap">
+          <button @click="openReceipt(item.invoice_number)" class="text-tertiary hover:text-primary transition-colors text-sm font-label flex items-center py-1" title="Cetak Struk">
             <span class="material-icons-outlined text-[18px] mr-1">receipt</span> Cetak
           </button>
-          <button v-if="authStore.isAdmin && item.status === 'completed'" @click="confirmVoid(item)" class="text-red-500 hover:text-red-700 transition-colors text-sm font-label flex items-center ml-3" title="Batalkan Transaksi">
+          <button v-if="authStore.isAdmin && item.status === 'completed'" @click="confirmVoid(item)" class="text-red-500 hover:text-red-700 transition-colors text-sm font-label flex items-center py-1" title="Batalkan Transaksi">
             <span class="material-icons-outlined text-[18px] mr-1">cancel</span> Void
           </button>
         </div>

@@ -1,21 +1,21 @@
 <template>
   <div class="space-y-6">
-    <div class="flex justify-between items-center">
-      <h2 class="font-display font-bold text-h3 text-primary">Manajemen Stok (Inventory)</h2>
+    <div class="flex flex-wrap justify-between items-center gap-3">
+      <h2 class="font-display font-bold text-xl sm:text-h3 text-primary">Manajemen Stok (Inventory)</h2>
     </div>
 
     <!-- Tabs -->
-    <div class="flex space-x-6 border-b border-border">
-      <button 
-        @click="activeTab = 'stocks'" 
-        class="pb-3 font-label text-label-lg transition-colors border-b-2"
+    <div class="flex gap-4 sm:gap-6 border-b border-border overflow-x-auto">
+      <button
+        @click="activeTab = 'stocks'"
+        class="pb-3 font-label text-label-lg transition-colors border-b-2 whitespace-nowrap shrink-0"
         :class="activeTab === 'stocks' ? 'border-tertiary text-tertiary' : 'border-transparent text-secondary hover:text-primary'"
       >
         Stok Saat Ini
       </button>
-      <button 
-        @click="activeTab = 'logs'" 
-        class="pb-3 font-label text-label-lg transition-colors border-b-2"
+      <button
+        @click="activeTab = 'logs'"
+        class="pb-3 font-label text-label-lg transition-colors border-b-2 whitespace-nowrap shrink-0"
         :class="activeTab === 'logs' ? 'border-tertiary text-tertiary' : 'border-transparent text-secondary hover:text-primary'"
       >
         Riwayat Penyesuaian
@@ -24,13 +24,13 @@
 
     <!-- STOCKS TAB -->
     <div v-if="activeTab === 'stocks'" class="space-y-4">
-      <div class="flex space-x-4 bg-surface p-4 rounded-md border border-border items-center">
-        <div class="flex-1">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 bg-surface p-3 sm:p-4 rounded-md border border-border">
+        <div class="flex-1 min-w-0">
           <input v-model="searchQuery" @input="debounceSearch" type="text" placeholder="Cari SKU atau Nama Produk..." class="w-full bg-white text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary">
         </div>
-        <div class="flex items-center space-x-2">
+        <div class="flex items-center space-x-2 shrink-0">
           <input type="checkbox" id="low_stock" v-model="filterLowStock" @change="fetchInventory" class="w-4 h-4 text-tertiary border-border rounded focus:ring-tertiary">
-          <label for="low_stock" class="font-label text-label-md text-primary cursor-pointer">Hanya Stok Menipis</label>
+          <label for="low_stock" class="font-label text-label-md text-primary cursor-pointer whitespace-nowrap">Hanya Stok Menipis</label>
         </div>
       </div>
 
@@ -47,7 +47,7 @@
           </div>
         </template>
         <template #actions="{ item }">
-          <button @click="openAdjustModal(item)" class="bg-surface border border-tertiary text-tertiary hover:bg-tertiary hover:text-white transition-colors px-3 py-1 rounded-sm text-sm font-medium flex items-center">
+          <button @click="openAdjustModal(item)" class="bg-surface border border-tertiary text-tertiary hover:bg-tertiary hover:text-white transition-colors px-3 py-1.5 rounded-sm text-sm font-medium flex items-center whitespace-nowrap">
             <span class="material-icons-outlined text-[16px] mr-1">edit_square</span> Sesuaikan
           </button>
         </template>
@@ -56,9 +56,9 @@
 
     <!-- LOGS TAB -->
     <div v-else-if="activeTab === 'logs'" class="space-y-4">
-      <div class="flex justify-between items-center mb-4">
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-4">
         <p class="text-secondary text-sm">Menampilkan riwayat penyesuaian stok terbaru (maksimal 100).</p>
-        <button @click="fetchLogs" class="text-tertiary hover:underline text-sm flex items-center">
+        <button @click="fetchLogs" class="text-tertiary hover:underline text-sm flex items-center shrink-0 self-start sm:self-auto">
           <span class="material-icons-outlined text-[16px] mr-1">refresh</span> Refresh
         </button>
       </div>
@@ -120,10 +120,10 @@
           <label class="block font-label text-label-md text-primary mb-1">Keterangan / Alasan</label>
           <textarea v-model="form.notes" rows="2" class="w-full bg-surface text-primary border border-border rounded-sm px-3 py-2 outline-none focus:border-tertiary" placeholder="Contoh: Barang kadaluarsa, salah hitung stok..."></textarea>
         </div>
-        
-        <div class="flex justify-end pt-4 space-x-3">
-          <button type="button" @click="isAdjustModalOpen = false" class="bg-transparent border border-tertiary text-tertiary px-4 py-2 rounded-sm hover:bg-tertiary/10 font-label text-label-md">Batal</button>
-          <button type="submit" class="bg-tertiary text-on-tertiary px-4 py-2 rounded-sm hover:brightness-90 font-label text-label-md" :disabled="isSaving || projectedStock < 0 || !form.quantity_change || form.quantity_change == 0">
+
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end pt-4 gap-2 sm:gap-3">
+          <button type="button" @click="isAdjustModalOpen = false" class="bg-transparent border border-tertiary text-tertiary px-4 py-2.5 sm:py-2 rounded-sm hover:bg-tertiary/10 font-label text-label-md">Batal</button>
+          <button type="submit" class="bg-tertiary text-on-tertiary px-4 py-2.5 sm:py-2 rounded-sm hover:brightness-90 font-label text-label-md" :disabled="isSaving || projectedStock < 0 || !form.quantity_change || form.quantity_change == 0">
             {{ isSaving ? 'Menyimpan...' : 'Simpan Penyesuaian' }}
           </button>
         </div>
