@@ -194,6 +194,19 @@ class Database extends Config
     {
         parent::__construct();
 
+        if ($databaseUrl = getenv('DATABASE_URL')) {
+            $parts = parse_url($databaseUrl);
+            if (is_array($parts)) {
+                $this->default['hostname'] = $parts['host'] ?? $this->default['hostname'];
+                $this->default['database'] = isset($parts['path']) ? ltrim($parts['path'], '/') : $this->default['database'];
+                $this->default['username'] = isset($parts['user']) ? urldecode($parts['user']) : $this->default['username'];
+                $this->default['password'] = isset($parts['pass']) ? urldecode($parts['pass']) : $this->default['password'];
+                $this->default['port'] = $parts['port'] ?? 5432;
+                parse_str($parts['query'] ?? '', $databaseOptions);
+                $this->default['sslmode'] = $databaseOptions['sslmode'] ?? 'require';
+            }
+        }
+
         $this->default['hostname'] = getenv('DB_HOST') ?: $this->default['hostname'];
         $this->default['database'] = getenv('DB_NAME') ?: $this->default['database'];
         $this->default['username'] = getenv('DB_USER') ?: $this->default['username'];

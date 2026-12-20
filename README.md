@@ -87,6 +87,7 @@ Set environment variable berikut di Vercel:
 
 ```text
 VITE_API_URL=/api
+DATABASE_URL=postgresql://neondb_owner:your-password@your-neon-host/neondb?sslmode=require&channel_binding=require
 DB_HOST=ep-rapid-lake-bi8vjchb-pooler.c-5.ap-southeast-1.aws.neon.tech
 DB_NAME=neondb
 DB_USER=neondb_owner
@@ -102,6 +103,8 @@ JWT_ISSUER=jauharpos
 CI_WRITABLE_DIRECTORY=/tmp/jauharpos-writable
 CORS_ALLOWED_ORIGINS=https://your-project.vercel.app
 ```
+
+`DATABASE_URL` dapat digunakan sebagai pengganti seluruh variable `DB_*`. Jika `DATABASE_URL` dan `DB_*` sama-sama diisi, nilai `DB_*` memiliki prioritas.
 
 Untuk mode satu-project, set `VITE_API_URL=/api`. Jika backend dideploy terpisah, gunakan URL API absolut seperti contoh di atas. Tambahkan origin frontend bila API berbeda domain:
 
