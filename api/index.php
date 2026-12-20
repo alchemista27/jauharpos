@@ -20,4 +20,7 @@ if (!empty($_GET['__vercel_path'])) {
     $_SERVER['REQUEST_URI'] = $requestPath . ($requestQuery !== '' ? '?' . $requestQuery : '');
 }
 
+header('X-Debug-Request-Uri: ' . ($_SERVER['REQUEST_URI'] ?? 'missing'));
+header('X-Debug-Vercel-Path: ' . ($_GET['__vercel_path'] ?? 'missing'));
+
 require dirname(__DIR__) . '/backend/public/index.php';
