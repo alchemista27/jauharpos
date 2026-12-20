@@ -104,7 +104,7 @@ CI_WRITABLE_DIRECTORY=/tmp/jauharpos-writable
 CORS_ALLOWED_ORIGINS=https://your-project.vercel.app
 ```
 
-`DATABASE_URL` dapat digunakan sebagai pengganti seluruh variable `DB_*`. Jika `DATABASE_URL` dan `DB_*` sama-sama diisi, nilai `DB_*` memiliki prioritas.
+`DATABASE_URL` dapat digunakan sebagai pengganti seluruh variable `DB_*`. Jika `DATABASE_URL` diisi, backend menggunakan URL tersebut sebagai sumber utama.
 
 Untuk mode satu-project, set `VITE_API_URL=/api`. Jika backend dideploy terpisah, gunakan URL API absolut seperti contoh di atas. Tambahkan origin frontend bila API berbeda domain:
 
