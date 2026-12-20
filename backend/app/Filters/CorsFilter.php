@@ -11,7 +11,7 @@ class CorsFilter implements FilterInterface
     private function applyCors(RequestInterface $request, ResponseInterface $response): void
     {
         $origin = $request->getHeaderLine('Origin');
-        $configured = env('cors.allowed_origins', 'http://localhost:5173');
+        $configured = getenv('CORS_ALLOWED_ORIGINS') ?: env('cors.allowed_origins', 'http://localhost:5173');
         $allowedOrigins = array_filter(array_map('trim', explode(',', $configured)));
         $allowOrigin = in_array($origin, $allowedOrigins, true) ? $origin : ($origin === '' ? $allowedOrigins[0] : '');
 

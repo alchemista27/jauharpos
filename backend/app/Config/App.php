@@ -6,6 +6,11 @@ use CodeIgniter\Config\BaseConfig;
 
 class App extends BaseConfig
 {
+    public function __construct()
+    {
+        $this->baseURL = getenv('APP_BASE_URL') ?: $this->baseURL;
+    }
+
     /**
      * --------------------------------------------------------------------------
      * Base Site URL

@@ -86,23 +86,27 @@ Repository ini juga memiliki mode demo satu-project di Vercel: frontend Vue/Vite
 Set environment variable berikut di Vercel:
 
 ```text
-VITE_API_URL=https://api.example.com/api
-database.default.hostname=ep-rapid-lake-bi8vjchb-pooler.c-5.ap-southeast-1.aws.neon.tech
-database.default.database=neondb
-database.default.username=neondb_owner
-database.default.password=your-neon-password
-database.default.DBDriver=Postgre
-database.default.port=5432
-database.default.sslmode=require
-jwt.secret=replace-with-a-long-secret
+VITE_API_URL=/api
+DB_HOST=ep-rapid-lake-bi8vjchb-pooler.c-5.ap-southeast-1.aws.neon.tech
+DB_NAME=neondb
+DB_USER=neondb_owner
+DB_PASSWORD=your-neon-password
+DB_DRIVER=Postgre
+DB_PORT=5432
+DB_SCHEMA=public
+DB_SSLMODE=require
+DB_DEBUG=false
+JWT_SECRET=replace-with-a-long-secret
+JWT_EXPIRATION=28800
+JWT_ISSUER=jauharpos
 CI_WRITABLE_DIRECTORY=/tmp/jauharpos-writable
+CORS_ALLOWED_ORIGINS=https://your-project.vercel.app
 ```
 
 Untuk mode satu-project, set `VITE_API_URL=/api`. Jika backend dideploy terpisah, gunakan URL API absolut seperti contoh di atas. Tambahkan origin frontend bila API berbeda domain:
 
 ```text
-app.baseURL = 'https://api.example.com/'
-cors.allowed_origins = https://your-project.vercel.app
+APP_BASE_URL=https://your-project.vercel.app/
 ```
 
 Untuk custom domain, tambahkan domain tersebut setelah koma pada `cors.allowed_origins`. Jangan memasukkan kredensial database atau JWT secret ke environment frontend karena nilai `VITE_*` terekspos di browser.

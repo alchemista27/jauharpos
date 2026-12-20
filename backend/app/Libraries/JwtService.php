@@ -14,9 +14,9 @@ class JwtService
 
     public function __construct()
     {
-        $this->secret = env('jwt.secret', 'default_secret');
-        $this->expiration = env('jwt.expiration', 28800); // 8 hours
-        $this->issuer = env('jwt.issuer', 'jauharpos');
+        $this->secret = getenv('JWT_SECRET') ?: env('jwt.secret', 'default_secret');
+        $this->expiration = getenv('JWT_EXPIRATION') ?: env('jwt.expiration', 28800); // 8 hours
+        $this->issuer = getenv('JWT_ISSUER') ?: env('jwt.issuer', 'jauharpos');
     }
 
     public function encode(array $data): string

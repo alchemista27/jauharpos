@@ -194,6 +194,18 @@ class Database extends Config
     {
         parent::__construct();
 
+        $this->default['hostname'] = getenv('DB_HOST') ?: $this->default['hostname'];
+        $this->default['database'] = getenv('DB_NAME') ?: $this->default['database'];
+        $this->default['username'] = getenv('DB_USER') ?: $this->default['username'];
+        $this->default['password'] = getenv('DB_PASSWORD') ?: $this->default['password'];
+        $this->default['DBDriver'] = getenv('DB_DRIVER') ?: $this->default['DBDriver'];
+        $this->default['port'] = getenv('DB_PORT') ?: $this->default['port'];
+        $this->default['schema'] = getenv('DB_SCHEMA') ?: ($this->default['schema'] ?? 'public');
+        $this->default['sslmode'] = getenv('DB_SSLMODE') ?: ($this->default['sslmode'] ?? 'require');
+        if (getenv('DB_DEBUG') !== false) {
+            $this->default['DBDebug'] = filter_var(getenv('DB_DEBUG'), FILTER_VALIDATE_BOOLEAN);
+        }
+
         // Ensure that we always set the database group to 'tests' if
         // we are currently running an automated test suite, so that
         // we don't overwrite live data on accident.
