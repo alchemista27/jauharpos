@@ -83,6 +83,8 @@ Buka browser Anda dan kunjungi: **http://localhost:5173**
 
 Repository ini juga memiliki mode demo satu-project di Vercel: frontend Vue/Vite disajikan dari `frontend/dist`, sedangkan backend CodeIgniter dijalankan sebagai PHP Function melalui runtime komunitas `vercel-php`. Runtime ini cocok untuk demo; untuk production, backend PHP tetap lebih aman di server/container PHP terpisah.
 
+Mode demo menyediakan login hardcoded `admin` / `admin123` agar presentasi tidak bergantung pada query autentikasi database. Jangan gunakan mekanisme ini untuk production.
+
 Set environment variable berikut di Vercel:
 
 ```text
