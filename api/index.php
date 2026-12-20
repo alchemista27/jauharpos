@@ -1,4 +1,16 @@
 <?php
 
 // Vercel PHP function entrypoint for the CodeIgniter application.
+$writableDirectory = getenv('CI_WRITABLE_DIRECTORY') ?: (getenv('VERCEL') ? '/tmp/jauharpos-writable' : dirname(__DIR__) . '/backend/writable');
+putenv('CI_WRITABLE_DIRECTORY=' . $writableDirectory);
+if (!is_dir($writableDirectory)) {
+    mkdir($writableDirectory, 0775, true);
+}
+foreach (['cache', 'logs', 'session', 'uploads', 'debugbar'] as $directory) {
+    $path = $writableDirectory . DIRECTORY_SEPARATOR . $directory;
+    if (!is_dir($path)) {
+        mkdir($path, 0775, true);
+    }
+}
+
 require dirname(__DIR__) . '/backend/public/index.php';
