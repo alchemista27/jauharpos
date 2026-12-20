@@ -62,6 +62,9 @@ class Paths
         $vendor = is_dir($rootVendor . '/codeigniter4/framework') ? $rootVendor : $backendVendor;
         $this->systemDirectory = $vendor . '/codeigniter4/framework/system';
         $this->writableDirectory = getenv('CI_WRITABLE_DIRECTORY') ?: __DIR__ . '/../../writable';
+        if (!is_dir($this->writableDirectory)) {
+            mkdir($this->writableDirectory, 0775, true);
+        }
     }
 
     /**
