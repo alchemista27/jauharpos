@@ -29,7 +29,12 @@ class AuthController extends ResourceController
                 'full_name' => 'Administrator',
                 'role' => 'admin'
             ];
-            $token = (new JwtService())->encode($userData);
+            try {
+                $token = (new JwtService())->encode($userData);
+            } catch (\Throwable $exception) {
+                log_message('error', 'Demo JWT login failed: ' . $exception->getMessage());
+                return $this->failServerError('Demo JWT error: ' . $exception->getMessage());
+            }
 
             return $this->respond([
                 'message' => 'Login successful',
