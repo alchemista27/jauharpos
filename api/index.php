@@ -13,4 +13,11 @@ foreach (['cache', 'logs', 'session', 'uploads', 'debugbar'] as $directory) {
     }
 }
 
+if (!empty($_GET['__vercel_path'])) {
+    $requestPath = $_GET['__vercel_path'];
+    unset($_GET['__vercel_path']);
+    $requestQuery = http_build_query($_GET);
+    $_SERVER['REQUEST_URI'] = $requestPath . ($requestQuery !== '' ? '?' . $requestQuery : '');
+}
+
 require dirname(__DIR__) . '/backend/public/index.php';

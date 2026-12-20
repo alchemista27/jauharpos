@@ -12,7 +12,7 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "/api/index.php"
+      "dest": "/api/index.php?__vercel_path=/api/$1"
     },
     {
       "handle": "filesystem"
